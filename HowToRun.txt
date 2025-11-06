@@ -1,0 +1,74 @@
+                                                                             # Simple Django + MySQL Setup (Quick Steps)
+
+1. Start MySQL
+
+   * Make sure MySQL/XAMPP MySQL service is running.
+(window +enter = Type cmd +Enter)
+2. To Open MySQL
+
+```cmd
+
+mysql -u root -p
+
+```
+
+3. Create Database + User in that cmd
+
+```sql>
+//Step by step add
+
+CREATE DATABASE evoting_db;
+CREATE USER 'evoter'@'localhost' IDENTIFIED BY 'Ev0terPassword123';
+GRANT ALL PRIVILEGES ON evoting_db.* TO 'evoter'@'localhost';
+FLUSH PRIVILEGES;
+exit;
+
+```
+
+-->(open code in vs code)
+
+
+4. Edit `settings.py`
+   Replace `DATABASES` with:
+
+```python
+
+DATABASES = {
+ 'default': {
+  'ENGINE': 'django.db.backends.mysql',
+  'NAME': 'evoting_db',
+  'USER': 'evoter',
+  'PASSWORD': 'Ev0terPassword123',
+  'HOST': '127.0.0.1',
+  'PORT': '3306',
+ }
+}
+
+```
+
+5. Edit `EVoting/__init__.py`
+
+```python
+
+import pymysql
+pymysql.install_as_MySQLdb()
+
+```
+
+6. Run Commands (where manage.py is)
+
+```cmd
+
+pip install pymysql
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+
+```
+
+7. Open in Browser
+
+```
+http://127.0.0.1:8000/
+
+```

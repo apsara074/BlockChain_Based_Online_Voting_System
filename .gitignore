@@ -1,0 +1,11 @@
+env/
+_pycache_/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+.DS_Store
+.vscode/
+.idea/
+*.log
